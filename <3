@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Настюшенька, это наш год</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070b1a;
+  --ink:#f4f6ff;
+  --muted:rgba(232,238,255,.78);
+  --gold:#ffd98a;
+  --gold-soft:#e8c37b;
+  --rose:#ff9db1;
+  --ice:#9fd8ff;
+  --card:rgba(255,255,255,.055);
+  --stroke:rgba(255,255,255,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Manrope',sans-serif;
+  font-weight:300;
+  overflow-x:hidden;
+  line-height:1.75;
+}
+::selection{background:rgba(255,217,138,.3)}
+
+/* ---------- фоновые слои ---------- */
+.sky{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(1200px 800px at 80% -10%, rgba(64,44,120,.55), transparent 60%),
+  radial-gradient(1000px 700px at 10% 15%, rgba(20,60,110,.5), transparent 60%),
+  radial-gradient(900px 900px at 50% 110%, rgba(120,40,80,.35), transparent 60%),
+  linear-gradient(180deg,#070b1a 0%,#0a1128 40%,#0d1230 70%,#11102e 100%);}
+.aurora{position:fixed;inset:-20%;z-index:-2;opacity:.55;filter:blur(70px);
+  background:
+   radial-gradient(40% 30% at 20% 30%, rgba(90,130,255,.35), transparent 70%),
+   radial-gradient(35% 28% at 75% 20%, rgba(180,90,220,.30), transparent 70%),
+   radial-gradient(45% 30% at 55% 75%, rgba(40,180,200,.28), transparent 70%);
+  animation:auroraMove 26s ease-in-out infinite alternate;}
+@keyframes auroraMove{
+  0%{transform:translate(-3%,-2%) scale(1)}
+  50%{transform:translate(3%,2%) scale(1.08)}
+  100%{transform:translate(-2%,3%) scale(1.02)}
+}
+#skyCanvas{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");}
+
+/* ---------- гирлянда ---------- */
+.lights{position:fixed;top:0;left:0;right:0;z-index:5;pointer-events:none;display:flex;justify-content:space-around;padding:0 2vw;opacity:.9}
+.lights span{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #fff, var(--c) 60%);box-shadow:0 0 12px 3px var(--c);animation:glow 2.6s ease-in-out infinite}
+.lights span:nth-child(2n){animation-delay:.6s}
+.lights span:nth-child(3n){animation-delay:1.2s}
+@keyframes glow{0%,100%{opacity:.45;transform:scale(.85)}50%{opacity:1;transform:scale(1.1)}}
+@media (max-width:640px){.lights span:nth-child(2n){display:none}}
+
+/* ---------- общая сетка ---------- */
+.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
+section{position:relative;padding:120px 0}
+@media (max-width:640px){section{padding:80px 0}}
+
+.eyebrow{
+  font-size:12px;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--gold);opacity:.9;margin-bottom:26px;font-weight:600;
+}
+h1,h2{font-family:'Playfair Display',serif;font-weight:600;line-height:1.12}
+h2{font-size:clamp(34px,5.2vw,58px);margin-bottom:30px}
+h2 em{font-style:italic;font-weight:500;color:var(--gold-soft)}
+p{font-size:clamp(16px,1.7vw,19px);color:var(--muted);max-width:620px}
+p b{color:var(--ink);font-weight:600}
+.divider{width:64px;height:1px;background:linear-gradient(90deg,var(--gold),transparent);margin:34px 0}
+
+/* ---------- появление ---------- */
+.reveal{opacity:0;transform:translateY(38px);transition:opacity 1.1s cubic-bezier(.2,.6,.2,1), transform 1.1s cubic-bezier(.2,.6,.2,1)}
+.reveal.on{opacity:1;transform:none}
+
+/* ---------- герой ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;padding:120px 0 80px;text-align:center}
+.hero .wrap{display:flex;flex-direction:column;align-items:center}
+.hero .year{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(15px,2vw,19px);letter-spacing:.28em;color:var(--ice);text-transform:uppercase;margin-bottom:30px}
+.hero h1{font-size:clamp(44px,9vw,104px);letter-spacing:-.01em}
+.hero h1 .accent{display:block;font-style:italic;color:var(--gold-soft);font-weight:500;font-size:clamp(30px,5.4vw,62px);margin-top:14px}
+.hero .sub{margin:36px auto 0;max-width:560px;font-size:clamp(16px,2vw,20px)}
+.hero-actions{margin-top:52px;display:flex;flex-direction:column;align-items:center;gap:18px}
+.btn{
+  position:relative;display:inline-flex;align-items:center;gap:12px;
+  padding:18px 40px;border-radius:100px;border:1px solid rgba(255,217,138,.45);
+  color:var(--gold);text-decoration:none;font-size:15px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  background:linear-gradient(120deg, rgba(255,217,138,.14), rgba(255,157,177,.10));
+  transition:transform .35s ease, box-shadow .35s ease, background .35s ease;
+  backdrop-filter:blur(6px);
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(255,217,138,.22);background:linear-gradient(120deg, rgba(255,217,138,.24), rgba(255,157,177,.16))}
+.btn .arrow{transition:transform .35s ease}
+.btn:hover .arrow{transform:translateY(4px)}
+.scroll-hint{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:rgba(232,238,255,.4)}
+.tree{font-size:clamp(40px,6vw,64px);margin-top:56px;filter:drop-shadow(0 0 18px rgba(255,217,138,.35));animation:floaty 5s ease-in-out infinite}.tree svg{animation:spinSlow 40s linear infinite}@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* ---------- карточки-блоки ---------- */
+.card{
+  background:var(--card);border:1px solid var(--stroke);border-radius:28px;
+  padding:clamp(32px,5vw,64px);backdrop-filter:blur(14px);
+  box-shadow:0 30px 80px rgba(0,0,0,.35);
+}
+.lead{font-size:clamp(17px,2vw,21px)}
+.lead b{color:var(--gold-soft);font-weight:600}
+
+/* ---------- таймлайн ---------- */
+.timeline{position:relative;margin-top:20px}
+.timeline::before{content:"";position:absolute;left:26px;top:10px;bottom:10px;width:2px;
+  background:linear-gradient(180deg,transparent,rgba(255,217,138,.55) 15%,rgba(159,216,255,.5) 55%,rgba(255,157,177,.55) 85%,transparent);
+  filter:drop-shadow(0 0 6px rgba(255,217,138,.5));}
+.t-item{position:relative;padding:0 0 64px 76px}
+.t-item:last-child{padding-bottom:0}
+.t-dot{position:absolute;left:20px;top:8px;width:14px;height:14px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #fff, var(--gold) 55%);
+  box-shadow:0 0 0 5px rgba(255,217,138,.12), 0 0 22px 6px rgba(255,217,138,.35);
+  animation:pulseDot 3s ease-in-out infinite}
+.t-item:nth-child(3) .t-dot{background:radial-gradient(circle at 35% 30%, #fff, var(--rose) 55%);box-shadow:0 0 0 5px rgba(255,157,177,.12),0 0 22px 6px rgba(255,157,177,.35)}
+.t-item:nth-child(4) .t-dot{background:radial-gradient(circle at 35% 30%, #fff, var(--ice) 55%);box-shadow:0 0 0 5px rgba(159,216,255,.12),0 0 22px 6px rgba(159,216,255,.35)}
+@keyframes pulseDot{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.t-date{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:12px}
+.t-item:nth-child(3) .t-date{color:var(--rose)}
+.t-item:nth-child(4) .t-date{color:var(--ice)}
+.t-item h3{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(22px,3vw,30px);margin-bottom:14px}
+.t-item p{max-width:560px}
+
+/* ---------- цитата «Живо?» ---------- */
+.quote-block{text-align:center}
+.quote-block .big-quote{
+  font-family:'Playfair Display',serif;font-style:italic;font-weight:500;
+  font-size:clamp(44px,8vw,96px);color:var(--gold-soft);
+  text-shadow:0 0 40px rgba(255,217,138,.35);
+  margin-bottom:8px;
+}
+.quote-note{font-style:italic;color:var(--muted);max-width:640px;margin:26px auto 0}
+.names{margin-top:44px;font-family:'Playfair Display',serif;font-size:clamp(24px,3.4vw,36px);font-style:italic;color:var(--rose)}
+.names b{color:var(--gold-soft);font-weight:600}
+
+/* ---------- сетка мелочей ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
+.chip{
+  padding:10px 22px;border-radius:100px;border:1px solid var(--stroke);
+  background:var(--card);font-size:14px;color:var(--muted);backdrop-filter:blur(8px);
+}
+.chip.gold{border-color:rgba(255,217,138,.4);color:var(--gold)}
+
+/* ---------- Турция / обещание ---------- */
+.dream{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
+@media (max-width:820px){.dream{grid-template-columns:1fr}}
+.promise{
+  position:relative;border-radius:26px;padding:clamp(32px,4vw,52px);
+  background:linear-gradient(150deg, rgba(255,157,177,.14), rgba(255,217,138,.10) 55%, rgba(159,216,255,.10));
+  border:1px solid rgba(255,217,138,.32);
+  box-shadow:0 30px 80px rgba(0,0,0,.4), inset 0 0 60px rgba(255,217,138,.05);
+  transform:rotate(-1.2deg);
+}
+.promise .p-label{font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:600;margin-bottom:16px}
+.promise p{font-family:'Playfair Display',serif;font-size:clamp(20px,2.6vw,28px);line-height:1.5;color:var(--ink)}
+.promise p em{font-style:italic;color:var(--gold-soft)}
+.palm{font-size:clamp(44px,6vw,72px);margin-top:8px;filter:drop-shadow(0 8px 24px rgba(0,0,0,.4))}
+
+/* ---------- финал ---------- */
+.finale{text-align:center;padding-bottom:60px}
+.finale .hny{
+  font-family:'Playfair Display',serif;font-weight:700;letter-spacing:.04em;
+  font-size:clamp(30px,5.4vw,64px);line-height:1.2;
+  background:linear-gradient(120deg,#ffd98a 10%,#fff3d0 40%,#ff9db1 75%,#9fd8ff 110%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 30px rgba(255,217,138,.25));
+}
+.finale .choose{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(26px,4vw,44px);color:var(--ink);margin-top:34px}
+.finale .sign{margin-top:40px;font-size:clamp(18px,2.4vw,26px);color:var(--rose)}
+.finale .sign .heart{display:inline-block;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.22)}24%{transform:scale(1)}}
+.footer{border-top:1px solid var(--stroke);padding:44px 24px 60px;text-align:center;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:rgba(232,238,255,.4)}
+.footer b{color:var(--gold-soft);font-weight:600}
+
+/* ---------- музыка ---------- */
+.music-btn{
+  position:fixed;right:22px;bottom:22px;z-index:20;
+  width:56px;height:56px;border-radius:50%;border:1px solid rgba(255,217,138,.45);
+  background:rgba(10,14,32,.75);color:var(--gold);font-size:20px;cursor:pointer;
+  backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 34px rgba(0,0,0,.45);transition:transform .3s ease, box-shadow .3s ease;
+}
+.music-btn:hover{transform:scale(1.08);box-shadow:0 12px 40px rgba(255,217,138,.28)}
+.music-btn.playing{animation:spinBeat 2.4s ease-in-out infinite}
+@keyframes spinBeat{0%,100%{box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 0 0 rgba(255,217,138,.35)}50%{box-shadow:0 10px 34px rgba(0,0,0,.45),0 0 0 14px rgba(255,217,138,0)}}
+.music-hint{
+  position:fixed;right:88px;bottom:34px;z-index:20;padding:8px 16px;border-radius:100px;
+  background:rgba(10,14,32,.8);border:1px solid var(--stroke);color:var(--muted);
+  font-size:13px;backdrop-filter:blur(10px);pointer-events:none;opacity:1;transition:opacity .6s;
+}
+.music-hint.hide{opacity:0}
+
+/* снежная шапка у героя */
+.snow-cap{position:absolute;top:-2px;left:0;right:0;height:90px;opacity:.35;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90'%3E%3Cpath d='M0 60 Q60 30 120 58 T240 55 T360 60 T480 52 T600 58 T720 50 T840 58 T960 52 T1080 58 T1200 50 T1320 58 T1440 54 L1440 0 L0 0 Z' fill='rgba(255,255,255,.9)'/%3E%3C/svg%3E") no-repeat top/cover}
+</style>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+
+<div class="sky"></div>
+<div class="aurora"></div>
+<canvas id="skyCanvas"></canvas>
+<div class="grain"></div>
+
+<div class="lights" id="lights"></div>
+
+<button class="music-btn" id="musicBtn" title="Музыка">♪</button>
+<div class="music-hint" id="musicHint">включить музыку</div>
+<audio id="bgmusic" loop preload="none"></audio>
+
+<!-- ============ ГЕРОЙ ============ -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="year reveal">✦ С Новым годом, любимая ✦</div>
+    <h1 class="reveal">Настюшенька,<span class="accent">это наш год.</span></h1>
+    <p class="sub reveal">Небольшая история о случайном знакомстве, долгих звонках и человеке, которого я очень хочу однажды обнять при встрече.</p>
+    <div class="hero-actions reveal">
+      <a class="btn" href="#story">Открыть нашу историю <span class="arrow">↓</span></a>
+      <span class="scroll-hint">листай осторожно — здесь всё настоящее</span>
+    </div>
+    <div class="tree reveal" aria-hidden="true"><svg width="88" height="88" viewBox="0 0 100 100" style="filter:drop-shadow(0 0 18px rgba(255,217,138,.5))"><g stroke="#ffd98a" stroke-width="3" stroke-linecap="round" fill="none"><line x1="50" y1="8" x2="50" y2="92"/><line x1="14" y1="28" x2="86" y2="72"/><line x1="86" y1="28" x2="14" y2="72"/><line x1="28" y1="14" x2="72" y2="86"/><line x1="72" y1="14" x2="28" y2="86"/><circle cx="50" cy="50" r="7" fill="#ffd98a" stroke="none"/><circle cx="50" cy="8" r="3.5" fill="#fff" stroke="none"/><circle cx="50" cy="92" r="3.5" fill="#fff" stroke="none"/><circle cx="14" cy="28" r="3" fill="#fff" stroke="none"/><circle cx="86" cy="28" r="3" fill="#fff" stroke="none"/><circle cx="14" cy="72" r="3" fill="#fff" stroke="none"/><circle cx="86" cy="72" r="3" fill="#fff" stroke="none"/></g></svg></div>
+  </div>
+</header>
+
+<!-- ============ НАЧАЛО ============ -->
+<section id="story">
+  <div class="wrap">
+    <div class="eyebrow reveal">С чего всё началось</div>
+    <h2 class="reveal">Случайная встреча.<br><em>Неслучайный человек.</em></h2>
+    <div class="card reveal">
+      <p class="lead">Мы познакомились в анонимном чате. Тогда мы ещё не знали, что обычный разговор однажды станет <b>такой важной частью нашей жизни</b>. Буквально 100 сообщений — и переход в личку.</p>
+      <p style="margin-top:22px">В феврале 2025-го мы уже общались по-особенному, а с сентября уже считай были парой) И с тех пор у меня есть человек, которому хочется рассказывать обо всём.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ТАЙМЛАЙН ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">Наши даты</div>
+    <h2 class="reveal">Год, собранный<br><em>из таких дней.</em></h2>
+
+    <div class="timeline">
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-date">Февраль 2025</div>
+        <h3>Мы стали ближе</h3>
+        <p>Разговоры постепенно стали чем-то большим. Незаметно — и навсегда.</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-date">Сентябрь 2025</div>
+        <h3>День, с которого мы считаем себя парой</h3>
+        <p>Начало нашей истории.</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-date">18 апреля 2026</div>
+        <h3>День рождения, который я помню</h3>
+        <p>Ты в тот день была моим самым ярким воспоминанием. Твоё сообщение в начале дня так меня обрадовало, что я расплакался. Это одно из самых тёплых воспоминаний, которые я храню.</p>
+      </div>
+      <div class="t-item reveal">
+        <div class="t-dot"></div>
+        <div class="t-date">Декабрь 2026</div>
+        <h3>Мы всё ещё вместе</h3>
+        <p>И стали ещё ближе. Для меня это уже само по себе огромное счастье.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ РАССТОЯНИЯ ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">Маленькие расстояния</div>
+    <h2 class="reveal">Даже через экран<br><em>ты рядом.</em></h2>
+    <div class="card reveal">
+      <p class="lead">Мы переписываемся, созваниваемся и можем часами смотреть друг другу в глаза по видеосвязи. Иногда расстояние между нами измеряется километрами, но в такие минуты оно будто становится меньше.</p>
+      <p style="margin-top:22px">Мне дорого, как ты заботишься обо мне. И особенно дорого то, что даже когда что-то непросто, ты не позволяешь гордости заглушить чувства. <b>Я очень ценю это в тебе.</b></p>
+      <div class="divider" style="margin:34px auto 0"></div>
+    </div>
+    <div class="names reveal" style="text-align:center">Моя любимая <b>Настеночка.</b></div>
+  </div>
+</section>
+
+<!-- ============ ТО, ЧТО ТОЛЬКО НАШЕ ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal" style="text-align:center">То, что только наше</div>
+    <div class="quote-block">
+      <div class="big-quote reveal">«Живо?»</div>
+      <p class="quote-note reveal">хаххыххых настюш а ты помнишь? это наш самый первый прикол. до сих пор воспоминания проскакивают)))</p>
+      <p class="quote-note reveal" style="margin-top:36px">И да, моя любимая булочка с корицей, кисочка — все эти обращения про тебя. Потому что ты для меня не просто часть переписки или звонков. Ты человек, о котором я думаю реально всегда. Я просыпаюсь с мыслями о тебе, думая: а что же снилось… <b>а может, я???</b></p>
+      <div class="chips reveal">
+        <span class="chip gold">🥐 булочка с корицей</span>
+        <span class="chip gold">🐱 кисочка</span>
+        <span class="chip">«Живо?»</span>
+        <span class="chip">долгие звонки</span>
+        <span class="chip">наши ночные разговоры</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ТУРЦИЯ ============ -->
+<section>
+  <div class="wrap dream">
+    <div>
+      <div class="eyebrow reveal">Впереди</div>
+      <h2 class="reveal">Турция.<br><em>И наша первая встреча.</em></h2>
+      <p class="reveal">У нас есть мечта встретиться в Турции. Я очень хочу, чтобы однажды вместо экрана между нами было настоящее расстояние — всего в один шаг, или же пару сантиметров на кроватке, ну или как будет — вблизи, друг к другу в объятиях.</p>
+    </div>
+    <div class="promise reveal">
+      <div class="p-label">Я обещаю</div>
+      <p>мы обязательно встретимся — и я сделаю тебя <em>самой счастливой на свете</em> ❤</p>
+      <div class="palm">🌴✈️</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ГЛАВНЫЕ СЛОВА ============ -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow reveal">Несколько слов для тебя</div>
+    <h2 class="reveal">Если бы я мог<br><em>сказать главное…</em></h2>
+    <div class="card reveal">
+      <p class="lead">Спасибо, что ты есть в моей жизни. За твою ласку, заботу, нежность и за то, как ты умеешь быть рядом, даже когда мы далеко друг от друга. Часами смотреть друг другу в глаза не сказав ни слова — это то, что вызывает у меня приливы эмоций: от нежности до непонимания, как может быть всё так хорошо.</p>
+      <p style="margin-top:22px">Я не знаю, каким будет каждый день впереди, но знаю, чего хочу: продолжать узнавать тебя, смеяться с тобой, поддерживать тебя и собирать наши общие воспоминания.</p>
+      <p style="margin-top:22px">Пусть в новом году у нас будет больше поводов улыбаться, больше долгих разговоров и, самое главное, <b>наша долгожданная встреча.</b></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ФИНАЛ ============ -->
+<section class="finale">
+  <div class="wrap">
+    <div class="hny reveal">С НОВЫМ 2027 ГОДОМ,<br>ЛЮБИМАЯ</div>
+    <div class="choose reveal">Я выбираю нас.</div>
+    <div class="sign reveal">Твой мальчик <span class="heart">♥</span></div>
+  </div>
+</section>
+
+<footer class="footer">
+  Сделано с любовью для моей <b>единственной</b> · 31.12.2026 — 31.12.2027
+</footer>
+
+<script>
+/* ---------- гирлянда ---------- */
+(function(){
+  const colors=['#ffd98a','#ff9db1','#9fd8ff','#b9a0ff','#8affc1'];
+  const box=document.getElementById('lights');
+  for(let i=0;i<26;i++){
+    const s=document.createElement('span');
+    s.style.setProperty('--c',colors[i%colors.length]);
+    box.appendChild(s);
+  }
+})();
+
+/* ---------- снег и звёзды ---------- */
+(function(){
+  const c=document.getElementById('skyCanvas'),ctx=c.getContext('2d');
+  let W,H,flakes=[],stars=[];
+  function resize(){
+    W=c.width=innerWidth;H=c.height=innerHeight;
+    stars=Array.from({length:Math.round(W/14)},()=>({
+      x:Math.random()*W,y:Math.random()*H*.85,r:Math.random()*1.3+.3,
+      p:Math.random()*Math.PI*2,s:.5+Math.random()*1.5
+    }));
+    flakes=Array.from({length:Math.round(W/9)},()=>({
+      x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.6+1,
+      sp:Math.random()*.5+.25,drift:Math.random()*1.4-.7,ph:Math.random()*Math.PI*2
+    }));
+  }
+  function tick(t){
+    ctx.clearRect(0,0,W,H);
+    for(const st of stars){
+      const a=.25+.55*(.5+.5*Math.sin(t/900*st.s+st.p));
+      ctx.globalAlpha=a;ctx.fillStyle='#fff';
+      ctx.beginPath();ctx.arc(st.x,st.y,st.r,0,7);ctx.fill();
+    }
+    for(const f of flakes){
+      f.y+=f.sp;f.x+=Math.sin(t/1600+f.ph)*.4+f.drift*.02;
+      if(f.y>H+6){f.y=-6;f.x=Math.random()*W}
+      if(f.x>W+6)f.x=-6;if(f.x<-6)f.x=W+6;
+      ctx.globalAlpha=.75;ctx.fillStyle='#fff';
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,7);ctx.fill();
+    }
+    ctx.globalAlpha=1;requestAnimationFrame(tick);
+  }
+  addEventListener('resize',resize);resize();requestAnimationFrame(tick);
+})();
+
+/* ---------- появление блоков ---------- */
+(function(){
+  if(!('IntersectionObserver' in window)){
+    document.querySelectorAll('.reveal').forEach(el=>el.classList.add('on'));return;
+  }
+  const io=new IntersectionObserver(es=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
+  },{threshold:.16});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay=(i%4)*90+'ms';io.observe(el);
+  });
+})();
+
+/* ---------- музыка с Яндекс Диска ---------- */
+(function(){
+  const DISK="https://disk.yandex.ru/d/5o3X8dX7OL1mhw";
+  const audio=document.getElementById('bgmusic');
+  const btn=document.getElementById('musicBtn');
+  const hint=document.getElementById('musicHint');
+  let resolved=false,ready=false;
+
+  async function resolveTrack(){
+    if(resolved)return audio.src;
+    resolved=true;
+    try{
+      const r=await fetch('https://cloud-api.yandex.net/v1/disk/public/resources?limit=50&public_key='+encodeURIComponent(DISK));
+      if(r.ok){
+        const j=await r.json();
+        let list=(j._embedded&&j._embedded.items)||[];
+        let f=list.find(x=>(x.mime_type||'').startsWith('audio')||/\.(mp3|ogg|m4a|wav|opus)$/i.test(x.name||''));
+        if(!f&&j.mime_type&&j.mime_type.startsWith('audio'))f=j;
+        if(f&&f.file){audio.src=f.file;ready=true;return f.file;}
+      }
+    }catch(e){}
+    return null;
+  }
+
+  async function toggle(){
+    if(!ready){
+      const src=await resolveTrack();
+      if(!src){
+        hint.textContent='не удалось загрузить трек с Диска';hint.classList.remove('hide');
+        clearTimeout(hint._t);hint._t=setTimeout(()=>hint.classList.add('hide'),4000);
+        return;
+      }
+      ready=true;
+    }
+    if(audio.paused){
+      try{await audio.play();}catch(e){
+        hint.textContent='браузер не дал включить звук';hint.classList.remove('hide');
+        setTimeout(()=>hint.classList.add('hide'),3500);return;
+      }
+      btn.classList.add('playing');btn.textContent='❚❚';
+      hint.textContent='наша музыка играет';hint.classList.remove('hide');
+    }else{
+      audio.pause();btn.classList.remove('playing');btn.textContent='♪';
+      hint.textContent='включить музыку';hint.classList.remove('hide');
+    }
+    clearTimeout(hint._t);hint._t=setTimeout(()=>hint.classList.add('hide'),2600);
+  }
+  btn.addEventListener('click',toggle);
+})();
+</script>
+</body>
+</html>
